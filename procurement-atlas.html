@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The eleven stages common to public procurement in fourteen major jurisdictions, and the places where a system departs from the template. Companion to the memo The Process of Public Procurement in Major Economies.">
+<style>:root{color-scheme:light dark}</style>
+<title>Procurement Stage Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+
+<style>
+:root{
+  --ground:#EDEFF3; --surface:#FFFFFF; --surface-2:#F6F7FA;
+  --ink:#161A22; --ink-2:#59616F; --ink-3:#858D9C;
+  --rule:#D5DAE3; --rule-2:#E6E9EF;
+  --p-plan:#3C69A0;  --p-plan-bg:#E1ECF7;
+  --p-tend:#3C875A;  --p-tend-bg:#E2F2E8;
+  --p-sel:#BE7D28;   --p-sel-bg:#FCF1DE;
+  --p-award:#8C508C; --p-award-bg:#F3E6F1;
+  --p-post:#64646E;  --p-post-bg:#ECECEE;
+  --accent:#3C69A0; --accent-soft:#E1ECF7; --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(22,26,34,.06), 0 8px 24px -12px rgba(22,26,34,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#101319; --surface:#181C24; --surface-2:#1E232C;
+    --ink:#E7EAF0; --ink-2:#9AA3B2; --ink-3:#6E7686;
+    --rule:#2A303B; --rule-2:#222833;
+    --p-plan:#7FA8D8;  --p-plan-bg:#1B2735;
+    --p-tend:#6FBF8F;  --p-tend-bg:#17281F;
+    --p-sel:#D9A45C;   --p-sel-bg:#2B2418;
+    --p-award:#BE8ABE; --p-award-bg:#271C27;
+    --p-post:#9A9AA6;  --p-post-bg:#1F2128;
+    --accent:#7FA8D8; --accent-soft:#1B2735; --on-accent:#0F1319;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101319; --surface:#181C24; --surface-2:#1E232C;
+  --ink:#E7EAF0; --ink-2:#9AA3B2; --ink-3:#6E7686;
+  --rule:#2A303B; --rule-2:#222833;
+  --p-plan:#7FA8D8;  --p-plan-bg:#1B2735;
+  --p-tend:#6FBF8F;  --p-tend-bg:#17281F;
+  --p-sel:#D9A45C;   --p-sel-bg:#2B2418;
+  --p-award:#BE8ABE; --p-award-bg:#271C27;
+  --p-post:#9A9AA6;  --p-post-bg:#1F2128;
+  --accent:#7FA8D8; --accent-soft:#1B2735; --on-accent:#0F1319;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:28px 22px 56px}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--rule); padding-bottom:20px; margin-bottom:22px}
+.eyebrow{
+  font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; margin:0 0 8px;
+}
+h1{
+  font-family:"Source Serif 4",Georgia,serif; font-weight:700;
+  font-size:clamp(26px,3.4vw,38px); line-height:1.12; margin:0 0 10px;
+  letter-spacing:-.015em; text-wrap:balance;
+}
+.standfirst{margin:0; max-width:62ch; color:var(--ink-2); font-size:15.5px}
+.standfirst a{color:var(--accent)}
+
+/* ---------- jurisdiction chips ---------- */
+.chipbar{margin-top:20px}
+.chipbar h2{
+  font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; margin:0 0 9px;
+}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{
+  font:inherit; font-size:12.5px; font-weight:500;
+  padding:4px 11px; border-radius:100px; cursor:pointer;
+  background:var(--surface); color:var(--ink-2);
+  border:1px solid var(--rule); transition:background .12s,border-color .12s,color .12s;
+}
+.chip:hover{border-color:var(--accent); color:var(--ink)}
+.chip[aria-pressed="true"]{
+  background:var(--accent); border-color:var(--accent); color:var(--on-accent);
+}
+.chip.thin{opacity:.62}
+.chip .ct{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px; opacity:.75; margin-left:5px}
+.clearbtn{
+  font:inherit; font-size:12px; background:none; border:none; cursor:pointer;
+  color:var(--ink-3); text-decoration:underline; padding:4px 2px; margin-left:2px;
+}
+.clearbtn:hover{color:var(--ink)}
+
+/* ---------- main grid ---------- */
+.grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; align-items:start}
+@media (max-width:900px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- flow column ---------- */
+.flowhead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:11px}
+.flowhead h2, .panelhead h2{
+  font-family:"Source Serif 4",Georgia,serif; font-size:17px; font-weight:600; margin:0;
+}
+.hint{font-size:12px; color:var(--ink-3)}
+
+.flow{position:relative; display:grid; gap:5px; padding-left:26px}
+.phaselab{
+  position:absolute; left:0; width:16px; display:flex; align-items:center; justify-content:center;
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+  color:var(--ink-3); border-left:2px solid var(--rule); padding-right:2px;
+  pointer-events:none;
+}
+.stage{
+  position:relative; width:100%; text-align:left; font:inherit; cursor:pointer;
+  border:1px solid var(--sd,var(--rule)); border-left:3px solid var(--sd,var(--rule));
+  background:var(--surface); color:var(--ink);
+  border-radius:4px; padding:8px 11px 9px; display:block;
+  transition:box-shadow .12s, transform .12s, background .12s;
+}
+.stage:hover{box-shadow:var(--shadow)}
+.stage[aria-pressed="true"]{background:var(--sb,var(--surface-2)); box-shadow:var(--shadow)}
+.stage.dim{opacity:.34}
+.stage .top{display:flex; align-items:baseline; gap:8px}
+.stage .num{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; font-weight:500;
+  color:var(--sd,var(--ink-3)); min-width:16px;
+}
+.stage .nm{font-weight:600; font-size:13.6px; letter-spacing:-.005em}
+.stage .sub{margin:1px 0 0 24px; font-size:12.1px; color:var(--ink-2); line-height:1.4}
+.badge{
+  margin-left:auto; font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px; font-weight:500; padding:1px 6px; border-radius:100px;
+  background:var(--sb,var(--surface-2)); color:var(--sd,var(--ink-2));
+  border:1px solid var(--sd,var(--rule)); white-space:nowrap;
+}
+.badge.zero{background:transparent; color:var(--ink-3); border-color:var(--rule-2)}
+
+/* inversion connector */
+.inv{position:absolute; right:-1px; pointer-events:none}
+.inv svg{overflow:visible; display:block}
+.invlab{
+  position:absolute; font-size:10.5px; font-style:italic; color:var(--p-sel);
+  line-height:1.25; width:66px; pointer-events:none;
+}
+
+/* ---------- detail panel ---------- */
+.panel{
+  background:var(--surface); border:1px solid var(--rule); border-radius:6px;
+  padding:17px 18px 19px; position:sticky; top:18px;
+}
+@media (max-width:900px){ .panel{position:static} }
+.panelhead{display:flex; align-items:baseline; gap:9px; margin-bottom:3px}
+.panelhead .num{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px;
+  color:var(--pd,var(--ink-3)); font-weight:500;
+}
+.phasetag{
+  display:inline-block; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  font-weight:600; color:var(--pd,var(--ink-3)); margin-bottom:11px;
+}
+.blurb{margin:0 0 16px; color:var(--ink-2); font-size:14px; max-width:60ch}
+.provhead{
+  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+  color:var(--ink-3); margin:0 0 9px; padding-top:13px; border-top:1px solid var(--rule-2);
+}
+.provs{list-style:none; margin:0; padding:0; display:grid; gap:11px}
+.prov{display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:start}
+.flag{
+  width:3px; border-radius:2px; align-self:stretch; background:var(--rule); min-height:100%;
+}
+.prov.anom .flag{background:var(--p-sel)}
+.prov .body{min-width:0}
+.prov .juris{font-weight:600; font-size:13.4px}
+.anomtag{
+  font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:600;
+  color:var(--p-sel); margin-left:7px; white-space:nowrap;
+}
+.prov .txt{margin:2px 0 0; font-size:13.3px; color:var(--ink-2); line-height:1.48}
+.cite{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px;
+  color:var(--ink-3); margin-top:3px; display:block;
+}
+.cite a{color:var(--accent); text-decoration:none; border-bottom:1px solid transparent}
+.cite a:hover{border-bottom-color:var(--accent)}
+.empty{font-size:13.3px; color:var(--ink-3); font-style:italic; margin:0}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:34px; padding-top:16px; border-top:1px solid var(--rule);
+  font-size:12.4px; color:var(--ink-3); max-width:76ch;
+}
+footer a{color:var(--accent)}
+footer p{margin:0 0 7px}
+
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Background material · literature review on the economics of public procurement</p>
+  <h1>Procurement Stage Atlas</h1>
+  <p class="standfirst">
+    The eleven stages common to public procurement in fourteen major jurisdictions &mdash; and the
+    places where a system does something structurally different. Select a stage to see the
+    provisions that govern it; select a jurisdiction to see where it departs from the template.
+    Every citation links to the law it names.
+  </p>
+
+  <div class="chipbar">
+    <h2>Jurisdictions <span style="font-weight:400;text-transform:none;letter-spacing:0">(count = catalogued provisions)</span></h2>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<div class="grid">
+  <section>
+    <div class="flowhead">
+      <h2>The common sequence</h2>
+      <span class="hint">Select a stage &rarr;</span>
+    </div>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <aside>
+    <div class="panel" id="panel"></div>
+  </aside>
+</div>
+
+<footer>
+  <p><strong>How to read this.</strong> Cells are populated only where a provision was read in the
+  statute itself, so blank is blank &mdash; not "no rule exists". Jurisdictions marked
+  <em>no distinctive provision catalogued</em> follow the common template closely enough that the
+  underlying memo gives them no separate treatment; that is a statement about this catalogue, not
+  about their law.</p>
+  <p>Coverage is central government only. Sub-national government, state-owned enterprises, defence
+  and concessions run under separate regimes almost everywhere. Several of these systems changed
+  recently &mdash; Mexico replaced its procurement law in April 2025, Bangladesh replaced its rules
+  in September 2025, Italy recodified in 2023 &mdash; so older descriptions in the literature are
+  frequently out of date.</p>
+  <p>Companion to the LaTeX memo <em>The Process of Public Procurement in Major Economies</em>.
+  Where no official English text of a law exists, the citation links the authoritative
+  national-language text.</p>
+</footer>
+
+</div>
+
+<script>
+const PHASES = {
+  plan:  {label:"Planning",   d:"--p-plan",  b:"--p-plan-bg"},
+  tend:  {label:"Tendering",  d:"--p-tend",  b:"--p-tend-bg"},
+  sel:   {label:"Selection",  d:"--p-sel",   b:"--p-sel-bg"},
+  award: {label:"Award",      d:"--p-award", b:"--p-award-bg"},
+  post:  {label:"Post-award", d:"--p-post",  b:"--p-post-bg"}
+};
+
+const L = {
+  br:   "https://www.gov.br/compras/pt-br/nllc/LeideLicitaeseContratos14133traduzidaemingles.pdf",
+  brpt: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14133.htm",
+  pncp: "https://www.gov.br/pncp/pt-br",
+  far:  "https://www.acquisition.gov/browse/index/far",
+  gao:  "https://www.gao.gov/legal/bid-protests",
+  eu:   "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32014L0024",
+  eurem:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:31989L0665",
+  it:   "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36",
+  itpdf:"https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Selezione_normativa/D-Lgs-/DLgs-31-03-2023-36.pdf",
+  anac: "https://www.anticorruzione.it/",
+  cngpl:"https://www.cecc.gov/resources/legal-provisions/government-procurement-law-chinese-and-english-text",
+  cnbid:"http://www.npc.gov.cn/zgrdw/englishnpc/Law/2007-12/11/content_1383557.htm",
+  gfr:  "https://doe.gov.in/files/acts_rules_documents/GFRupdatedupto31012026.pdf",
+  inman:"https://doe.gov.in/files/manuals_documents/Manual_for_Procurement_of_Goods%202017_0_0.pdf",
+  gem:  "https://gem.gov.in/",
+  id:   "https://jdih.lkpp.go.id/regulation/terjemahan-resmi-peraturan-presiden/terjemahan-resmi-peraturan-presiden-nomor-12-tahun-2021",
+  pk:   "https://ppra.gov.pk/ppra-rules",
+  ru:   "https://www.consultant.ru/document/cons_doc_LAW_144624/",
+  ng:   "https://bpp-storage.s3.eu-west-2.amazonaws.com/wp-content/uploads/2026/02/07144652/Public-Procurement-Act-2007pdf.pdf",
+  bd:   "http://bdlaws.minlaw.gov.bd/upload/act/2021-11-17-11-55-47-45.-The-Procurement-Act,-2006.pdf",
+  bppa: "https://www.bppa.gov.bd/",
+  mx:   "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAASSP.pdf",
+  kr:   "https://www.law.go.kr/lsInfoP.do?lsiSeq=195016&urlMode=engLsInfoR&viewCls=engLsInfoR",
+  krkoica:"https://tajikistan.un.org/en/download/193678/303326",
+  koneps:"https://www.g2b.go.kr/",
+  jp:   "https://www.japaneselawtranslation.go.jp/en/laws/view/3789/en"
+};
+
+const JUR = [
+  {c:"BR", n:"Brazil"},        {c:"US", n:"United States"},
+  {c:"EU", n:"European Union"},{c:"IT", n:"Italy"},
+  {c:"CN", n:"China"},         {c:"IN", n:"India"},
+  {c:"ID", n:"Indonesia"},     {c:"PK", n:"Pakistan"},
+  {c:"RU", n:"Russia"},        {c:"NG", n:"Nigeria"},
+  {c:"BD", n:"Bangladesh"},    {c:"MX", n:"Mexico"},
+  {c:"KR", n:"South Korea"},   {c:"JP", n:"Japan"}
+];
+
+// a = anomaly (a structural departure discussed in the memo)
+const STAGES = [
+  {n:1, p:"plan", name:"Planning & budget authorisation",
+   sub:"Need identified, procurement plan, funds certified",
+   blurb:"The entity identifies a need, records it in a procurement plan, and confirms that appropriated funds exist to cover the resulting obligation. Most systems make funding a hard precondition rather than good practice.",
+   items:[
+     {j:"NG", a:true,  t:"No procurement proceeding may be formalised until the entity has confirmed funds are available — funding is a statutory precondition, not guidance.", c:"PPA 2007, s. 16(1)(b)", u:L.ng},
+     {j:"BR", t:"The preparatory stage is defined in terms of planning and is the first of the seven statutory stages.", c:"Lei 14.133/2021, Arts. 17(I), 18", u:L.br},
+     {j:"US", t:"Acquisition planning is mandated as a distinct phase before solicitation.", c:"FAR Part 7", u:L.far}
+   ]},
+
+  {n:2, p:"plan", name:"Definition of the object & cost estimate",
+   sub:"Specification or terms of reference, market research, reference price",
+   blurb:"The entity writes the specification or terms of reference, conducts market research, and produces an internal cost estimate. That estimate frequently doubles as a reserve price, which is why the rules on whether and when it is disclosed matter so much.",
+   items:[
+     {j:"KR", a:true, t:"No single government estimate. A Base Amount is disclosed in advance; fifteen candidate 'preliminary prices' are generated within ±2.5% of it and a subset designated at random, and the operative expected maximum price derives from those. The effective reserve price is a random draw nobody knows in advance — including the procuring officials — which makes bidding at the estimate impossible and collusion far harder to enforce.", c:"Enforcement Decree, Arts. 9, 30(2); mechanism set out in English at KOICA Rules, Arts. 18–19", u:L.krkoica},
+     {j:"US", t:"Market research is a mandated input to the specification.", c:"FAR Part 10", u:L.far},
+     {j:"JP", t:"Contracting proceeds against an internally set target price.", c:"Public Accounting Act, Art. 29-6", u:L.jp}
+   ]},
+
+  {n:3, p:"plan", name:"Choice of procedure",
+   sub:"Open / restricted / negotiated / direct award, set by threshold and object",
+   blurb:"The entity selects a method from a menu that is remarkably consistent worldwide — open, restricted or pre-qualified, negotiated or competitive dialogue, and direct award — constrained by monetary threshold and the nature of the object. This is where administrative discretion is most concentrated.",
+   items:[
+     {j:"CN", a:true, t:"Two statutes operate in parallel — the Government Procurement Law and the Bidding and Tendering Law — adopted two years apart on different premises, with different supervising ministries and different remedies. Art. 4 attempts to allocate jurisdiction but the boundary remains a live source of inconsistency. Art. 10 imposes a strong domestic-goods preference; China is not a GPA party.", c:"GPL Arts. 2, 4, 10, 26; Bidding Law Arts. 3, 10–12", u:L.cngpl},
+     {j:"JP", a:true, t:"Open competitive bidding is the default, but selective tendering (shimei kyōsō) — inviting a designated shortlist — is permitted where few bidders would participate or open tender would be disadvantageous, and discretionary contracting where tender is impossible. The standing invitee list historically solved the cartel's membership and enforcement problem for it (dangō).", c:"Public Accounting Act, Art. 29-3(1), (3), (4), (5)", u:L.jp},
+     {j:"IN", a:true, t:"Purchase through the Government e-Marketplace is mandatory for any common-use good or service available on it, pushing routine procurement out of tendering and into a single catalogue platform.", c:"GFR 2017, Rule 149", u:L.gfr},
+     {j:"RU", a:true, t:"44-FZ prescribes permitted methods, platforms, documentation formats and deadlines in exhaustive detail, and pushes an unusually large share of purchasing through price-only electronic auctions. Discretion is treated as the problem to be designed out.", c:"Federal Law 44-FZ, Ch. 3", u:L.ru},
+     {j:"EU", t:"Open, restricted, competitive procedure with negotiation, competitive dialogue, innovation partnership; thresholds at Art. 4.", c:"Directive 2014/24/EU, Arts. 4, 26–32", u:L.eu},
+     {j:"MX", t:"Three-way split between public tender, invitation to at least three persons, and direct award.", c:"LAASSP (DOF 16 Apr 2025)", u:L.mx},
+     {j:"CN", t:"Six statutory procurement methods, with public invitation as the principal one.", c:"Government Procurement Law, Art. 26", u:L.cngpl}
+   ]},
+
+  {n:4, p:"tend", name:"Solicitation & publication",
+   sub:"Tender notice and documents, minimum time limits, clarifications",
+   blurb:"The notice and tender documents are published, minimum time limits run, and bidders may seek clarifications. Publication is now almost universally electronic and centralised, which is what makes cross-country tender data possible at all.",
+   items:[
+     {j:"MX", a:true, t:"Testigos sociales — accredited independent witnesses from a public register — participate in every stage of high-value procurements from here onward, with a right to speak and a duty to issue a published final report. Institutionalised civil-society presence inside the procedure, rather than as ex post audit, is rare.", c:"LAASSP (DOF 16 Apr 2025), Art. 38", u:L.mx},
+     {j:"EU", t:"Minimum time limits per procedure — one of the few genuinely comparable quantities across systems.", c:"Directive 2014/24/EU, Art. 47", u:L.eu},
+     {j:"BR", t:"Publication on the national portal (PNCP) is mandatory.", c:"Lei 14.133/2021, Arts. 17(II), 174", u:L.pncp},
+     {j:"BD", t:"Tendering runs through the national e-GP portal under the 2025 rules.", c:"PPA 2006; PPR 2025", u:L.bppa}
+   ]},
+
+  {n:5, p:"tend", name:"Submission & opening of bids",
+   sub:"Sealed or encrypted bids, e-submission, formal opening session",
+   blurb:"Bids are submitted sealed — in practice encrypted and time-stamped on a platform — and opened at a defined moment, often in a session that is public or recorded.",
+   items:[
+     {j:"BR", t:"Electronic conduct is the default; any in-person session must be recorded in audio and video and the recording attached to the file.", c:"Lei 14.133/2021, Art. 17(III), §2, §5", u:L.br},
+     {j:"KR", t:"KONEPS handles the full cycle from notice to payment on one platform.", c:"KONEPS (Public Procurement Service)", u:L.koneps}
+   ]},
+
+  {n:6, p:"sel", name:"Evaluation & decision",
+   sub:"Lowest price or multi-criteria; abnormally low tender checks",
+   blurb:"Bids are scored against the announced criteria and ranked. The fundamental split is lowest-price versus multi-criteria award. Nested inside is the treatment of bids too cheap to be credible — which is where several of the most consequential departures live.",
+   items:[
+     {j:"IT", a:true, t:"For below-threshold works and services on lowest price with no certain cross-border interest, anomalous offers are excluded automatically where at least five bids are admitted — no investigation, no chance to explain. The authority must either name the detection method in the tender documents or draw it by lot (sorteggio) from Annex II.2 at evaluation. Award is pulled toward a central tendency rather than the minimum, and the rule may be unknown to bidders when they bid.", c:"D.Lgs. 36/2023, Art. 54; Annex II.2", u:L.itpdf},
+     {j:"JP", a:true, t:"The successful bidder is the one offering the best price within a target price range — an internal ceiling, and in practice a floor, bounds the award.", c:"Public Accounting Act, Arts. 29-5, 29-6", u:L.jp},
+     {j:"KR", a:true, t:"Bids are assessed against the randomly derived expected maximum price rather than a known estimate.", c:"Act on Contracts to Which the State Is a Party", u:L.kr},
+     {j:"EU", t:"Award on the most economically advantageous tender; abnormally low tenders must be investigated and the bidder given an opportunity to explain.", c:"Directive 2014/24/EU, Arts. 67, 69", u:L.eu},
+     {j:"IT", t:"The general abnormally-low-tender procedure, which Art. 54 displaces in the cases it covers.", c:"D.Lgs. 36/2023, Art. 110", u:L.itpdf},
+     {j:"BR", t:"Judgment of bids is a discrete statutory stage, taken before qualification.", c:"Lei 14.133/2021, Art. 17(IV)", u:L.br}
+   ]},
+
+  {n:7, p:"sel", name:"Qualification",
+   sub:"Legal, financial and technical capacity; exclusion and debarment grounds",
+   blurb:"The winner's legal standing, financial standing and technical capacity are verified, and exclusion grounds checked against debarment registers. Whether this happens before or after evaluation is a real design choice with real consequences.",
+   items:[
+     {j:"BR", a:true, t:"Qualification comes after the decision on bids, so only the provisional winner's documents are examined — one dossier instead of dozens. §1 lets the authority restore the conventional order by a reasoned act if the tender documents provide for it. The inversion cuts administrative burden but changes the bidders' problem: an unqualified bidder can win the price competition and only then be eliminated.", c:"Lei 14.133/2021, Art. 17(V) and §1; Arts. 62–70", u:L.br},
+     {j:"EU", t:"Mandatory and discretionary exclusion grounds, then selection criteria on capacity.", c:"Directive 2014/24/EU, Arts. 57–58", u:L.eu},
+     {j:"US", t:"Responsibility determination and debarment/suspension checks.", c:"FAR Part 9", u:L.far}
+   ]},
+
+  {n:8, p:"award", name:"Challenge & review",
+   sub:"Standstill period, administrative appeal, courts and audit bodies",
+   blurb:"Disappointed bidders get a window to object, during which the contract normally cannot be signed. Systems differ in whether review is internal, handled by a specialised body, or judicial — and crucially in whether a challenge suspends the procurement. This is the stage with the widest variation of any.",
+   items:[
+     {j:"US", a:true, t:"A protest filed with the GAO within the statutory deadline triggers an automatic stay: the agency must suspend award, or suspend performance if already awarded, unless it executes a written override. A third party invoking a statutory suspension against an unwilling agency is a considerably sharper instrument than a standstill period, and makes protest timing a strategic variable.", c:"FAR Part 33; 31 U.S.C. §§3551–3556", u:L.gao},
+     {j:"EU", a:true, t:"A mandatory standstill period between award decision and contract conclusion.", c:"Directive 89/665/EEC as amended, Art. 2a", u:L.eurem},
+     {j:"IN", a:true, t:"No dedicated administrative review body of the kind found in the EU or US. The route is internal representation or a writ petition to a High Court. Procurement law is also largely a state subject, so several states have binding Transparency in Public Procurement Acts while the centre has none.", c:"GFR 2017 (executive rules, not a statute)", u:L.gfr},
+     {j:"BR", t:"An appeal stage sits between qualification and homologation as a discrete statutory stage.", c:"Lei 14.133/2021, Art. 17(VI)", u:L.br}
+   ]},
+
+  {n:9, p:"award", name:"Award, ratification & signature",
+   sub:"Homologation or clearance, guarantees, publication of the award",
+   blurb:"The award is confirmed by a competent authority, performance guarantees are lodged, the contract is executed and the award published. Signature normally ends the contestable period — with one major exception.",
+   items:[
+     {j:"NG", a:true, t:"Entities above the prior review thresholds cannot simply award: they must first obtain a Certificate of 'No Objection' to Contract Award from the Bureau of Public Procurement. s. 16(2) reinforces it on the payments side — no funds may be disbursed unless the payment request carries that certificate. Award authority is split between the entity and an external regulator, enforced through the payment system.", c:"PPA 2007, ss. 5, 16(1)(b), 16(2)–(4)", u:L.ng},
+     {j:"EU", a:true, t:"A contract already concluded may be declared ineffective, principally where it was directly awarded without the publication the law required. Few systems outside the EU provide any comparable post-signature remedy — a concluded, possibly part-performed contract can be deprived of legal effect.", c:"Directive 89/665/EEC as amended, Art. 2d", u:L.eurem},
+     {j:"BR", t:"Homologação is the final statutory stage, ratifying the award.", c:"Lei 14.133/2021, Art. 17(VII)", u:L.br}
+   ]},
+
+  {n:10, p:"post", name:"Contract execution & variation",
+   sub:"Supervision, amendments, price adjustment, acceptance, payment",
+   blurb:"The contract is supervised, delivery inspected and accepted, variations and price adjustments handled under rules capping how far a contract may change without re-tendering, and payment made. For the economics literature this is where most ex post value is won or lost — renegotiation, cost overruns, delay.",
+   items:[
+     {j:"BR", t:"Contract execution, amendment and price adjustment sit outside the Art. 17 sequence entirely, in a separate title of the same law.", c:"Lei 14.133/2021, Title III", u:L.brpt},
+     {j:"US", t:"Contract administration, modifications and termination.", c:"FAR Parts 42–49", u:L.far}
+   ]},
+
+  {n:11, p:"post", name:"Ex post transparency, audit & sanction",
+   sub:"Contract data published, audit institutions, debarment registers",
+   blurb:"Contract-level data are published, audit institutions review, and supplier performance feeds back into debarment registers — closing the loop to qualification. Who audits differs structurally: Brazil and Italy give audit courts a role that can reach into live procurements, whereas the US and UK models keep audit firmly ex post.",
+   items:[
+     {j:"BR", t:"The national portal (PNCP) is the official publication vehicle; the Tribunal de Contas da União audits and can reach into live procurements.", c:"Lei 14.133/2021, Art. 174", u:L.pncp},
+     {j:"IT", t:"ANAC maintains the national contracts database and issues binding implementing acts; the Corte dei Conti audits.", c:"D.Lgs. 36/2023; ANAC", u:L.anac},
+     {j:"NG", t:"The Bureau of Public Procurement supervises and maintains complaint procedures.", c:"PPA 2007, s. 5", u:L.ng},
+     {j:"IN", t:"Departmental manuals govern record-keeping; the CAG audits.", c:"Manual for Procurement of Goods 2017", u:L.inman}
+   ]}
+];
+
+// jurisdictions with a law entry but no stage-specific provision catalogued
+const THIN = {
+  ID:{law:"Perpres 16/2018, as amended by Perpres 12/2021", u:L.id,
+      note:"Official English translation available from LKPP — one of the few genuinely official English texts in this set."},
+  PK:{law:"Public Procurement Rules 2004 (S.R.O. 432(I)/2004)", u:L.pk,
+      note:"Federal entities only; the four provinces each have their own authorities and rules."},
+  BD:{law:"Public Procurement Act 2006; Public Procurement Rules 2025", u:L.bd,
+      note:"PPR 2025 (154 rules, 21 schedules) replaced PPR 2008 on 28 September 2025."}
+};
+
+const nameOf = c => (JUR.find(j=>j.c===c)||{}).n || c;
+
+let sel = 1;
+let filter = null;
+
+const counts = {};
+JUR.forEach(j => counts[j.c] = 0);
+STAGES.forEach(s => s.items.forEach(i => { counts[i.j] = (counts[i.j]||0) + 1; }));
+
+/* ---------- chips ---------- */
+const chipbox = document.getElementById("chips");
+JUR.forEach(j => {
+  const b = document.createElement("button");
+  b.className = "chip" + (counts[j.c] ? "" : " thin");
+  b.type = "button";
+  b.setAttribute("aria-pressed", "false");
+  b.dataset.c = j.c;
+  b.innerHTML = j.n + '<span class="ct">' + (counts[j.c] || "—") + "</span>";
+  b.addEventListener("click", () => {
+    filter = (filter === j.c) ? null : j.c;
+    render();
+  });
+  chipbox.appendChild(b);
+});
+const clear = document.createElement("button");
+clear.className = "clearbtn";
+clear.type = "button";
+clear.textContent = "Show all";
+clear.addEventListener("click", () => { filter = null; render(); });
+chipbox.appendChild(clear);
+
+/* ---------- flow ---------- */
+const flow = document.getElementById("flow");
+const stageEls = {};
+
+STAGES.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "stage";
+  b.type = "button";
+  b.dataset.n = s.n;
+  b.style.setProperty("--sd", "var(" + PHASES[s.p].d + ")");
+  b.style.setProperty("--sb", "var(" + PHASES[s.p].b + ")");
+  b.innerHTML =
+    '<span class="top">' +
+      '<span class="num">' + s.n + "</span>" +
+      '<span class="nm">' + s.name + "</span>" +
+      '<span class="badge" data-badge="' + s.n + '"></span>' +
+    "</span>" +
+    '<span class="sub">' + s.sub + "</span>";
+  b.addEventListener("click", () => { sel = s.n; render(); });
+  flow.appendChild(b);
+  stageEls[s.n] = b;
+});
+
+/* phase rails */
+const runs = [];
+STAGES.forEach(s => {
+  const last = runs[runs.length - 1];
+  if (last && last.p === s.p) last.to = s.n; else runs.push({p:s.p, from:s.n, to:s.n});
+});
+runs.forEach(r => {
+  const el = document.createElement("div");
+  el.className = "phaselab";
+  el.textContent = PHASES[r.p].label;
+  el.dataset.from = r.from;
+  el.dataset.to = r.to;
+  flow.appendChild(el);
+});
+
+/* inversion connector: stage 5 bypasses 6 into 7 */
+const inv = document.createElement("div");
+inv.className = "inv";
+inv.innerHTML =
+  '<svg width="30" height="10" aria-hidden="true">' +
+  '<path id="invpath" fill="none" stroke="var(--p-sel)" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+  '<path id="invhead" fill="var(--p-sel)"/>' +
+  "</svg>";
+flow.appendChild(inv);
+const invLab = document.createElement("div");
+invLab.className = "invlab";
+invLab.innerHTML = "optional<br>inversion";
+flow.appendChild(invLab);
+
+function geometry(){
+  const s5 = stageEls[5], s7 = stageEls[7];
+  if (!s5 || !s7 || !s5.offsetHeight) return;
+  const fb = flow.getBoundingClientRect();
+
+  runs.forEach((r, i) => {
+    const a = stageEls[r.from], b = stageEls[r.to];
+    const el = flow.querySelectorAll(".phaselab")[i];
+    const top = a.offsetTop, bot = b.offsetTop + b.offsetHeight;
+    el.style.top = top + "px";
+    el.style.height = (bot - top) + "px";
+    el.style.setProperty("border-left-color", "var(" + PHASES[r.p].d + ")");
+  });
+
+  const y5 = s5.offsetTop + s5.offsetHeight / 2;
+  const y7 = s7.offsetTop + s7.offsetHeight / 2;
+  const w = 26, h = Math.abs(y7 - y5);
+  inv.style.top = y5 + "px";
+  inv.style.right = "-30px";
+  const svg = inv.querySelector("svg");
+  svg.setAttribute("width", w + 8);
+  svg.setAttribute("height", h + 2);
+  inv.querySelector("#invpath")
+     .setAttribute("d", "M0 1 H" + (w - 6) + " V" + (h - 1) + " H6");
+  inv.querySelector("#invhead")
+     .setAttribute("d", "M0," + (h - 1) + " l7,-3.2 v6.4 z");
+  invLab.style.top = (y5 + h / 2 - 14) + "px";
+  invLab.style.left = (flow.offsetWidth + 12) + "px";
+}
+
+/* ---------- detail panel ---------- */
+const panel = document.getElementById("panel");
+
+function render(){
+  const s = STAGES.find(x => x.n === sel);
+
+  document.querySelectorAll(".chip").forEach(c => {
+    c.setAttribute("aria-pressed", String(c.dataset.c === filter));
+  });
+
+  STAGES.forEach(st => {
+    const el = stageEls[st.n];
+    el.setAttribute("aria-pressed", String(st.n === sel));
+    const n = filter ? st.items.filter(i => i.j === filter).length : st.items.length;
+    const badge = el.querySelector('[data-badge="' + st.n + '"]');
+    badge.textContent = n ? n : "·";
+    badge.className = "badge" + (n ? "" : " zero");
+    el.classList.toggle("dim", Boolean(filter) && n === 0);
+  });
+
+  const items = filter ? s.items.filter(i => i.j === filter) : s.items;
+  const ph = PHASES[s.p];
+
+  let html =
+    '<div class="panelhead" style="--pd:var(' + ph.d + ')">' +
+      '<span class="num">' + s.n + "</span>" +
+      "<h2>" + s.name + "</h2>" +
+    "</div>" +
+    '<div class="phasetag" style="--pd:var(' + ph.d + ')">' + ph.label + "</div>" +
+    '<p class="blurb">' + s.blurb + "</p>";
+
+  const label = filter
+    ? nameOf(filter) + " at this stage"
+    : "Provisions catalogued (" + items.length + ")";
+  html += '<p class="provhead">' + label + "</p>";
+
+  if (!items.length){
+    const t = THIN[filter];
+    html += '<p class="empty">' +
+      (filter
+        ? nameOf(filter) + " — no distinctive provision catalogued at this stage." +
+          (t ? " Primary instrument: " + t.law + "." : "")
+        : "No provision catalogued at this stage.") +
+      "</p>";
+  } else {
+    html += '<ul class="provs">';
+    items.forEach(i => {
+      html +=
+        '<li class="prov' + (i.a ? " anom" : "") + '">' +
+          '<span class="flag"></span>' +
+          '<span class="body">' +
+            '<span class="juris">' + nameOf(i.j) +
+              (i.a ? '<span class="anomtag">departure</span>' : "") +
+            "</span>" +
+            '<p class="txt">' + i.t + "</p>" +
+            '<span class="cite"><a href="' + i.u + '" target="_blank" rel="noopener">' +
+              i.c + "</a></span>" +
+          "</span>" +
+        "</li>";
+    });
+    html += "</ul>";
+  }
+
+  if (filter && THIN[filter]){
+    const t = THIN[filter];
+    html += '<p class="provhead">About this jurisdiction</p>' +
+            '<p class="empty" style="font-style:normal">' + t.note +
+            ' <span class="cite" style="display:block;margin-top:4px">' +
+            '<a href="' + t.u + '" target="_blank" rel="noopener">' + t.law + "</a></span></p>";
+  }
+
+  panel.innerHTML = html;
+  requestAnimationFrame(geometry);
+}
+
+render();
+window.addEventListener("resize", geometry);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(geometry);
+</script>
+
+</body>
+</html>
