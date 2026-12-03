@@ -1,0 +1,9 @@
+@article{voxDevLitPublicProcurement2026,
+  author    = {Michael Carlos Best and Rodrigo Carril and Silvia Vannutelli},
+  title     = {Public Procurement},
+  journal   = {VoxDevLit},
+  volume    = {27},
+  number    = {1},
+  month     = {December},
+  year      = {2026}
+}
