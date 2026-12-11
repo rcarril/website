@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  --rail: #eaf0f8;
+  --paper: #ffffff;
+  --ink: #1c2a3c;
+  --muted: #4a596c;
+  --link: #244e9d;
+  --line: #cdd7e3;
+  --rail-ink: #172a45;
+  --rail-text: #35485f;
+  --rail-link: #244e9d;
+  background: var(--rail);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+}
+a { color: var(--link); text-underline-offset: .19em; text-decoration-thickness: 1px; }
+a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; z-index: 3; left: 1rem; top: -5rem; padding: .5rem; background: white; }
+.skip:focus { top: .5rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 600 clamp(2rem, 3.2vw, 2.45rem)/1.08 var(--sans); letter-spacing: -.042em; color: var(--rail-ink); }
+h2 { font: 600 clamp(1.43rem, 2.2vw, 1.8rem)/1.15 var(--sans); letter-spacing: -.035em; }
+h3 { max-width: 46em; font: 400 clamp(1.17rem, 1.65vw, 1.33rem)/1.31 var(--serif); letter-spacing: -.012em; }
+h3 a { color: inherit; text-decoration: none; }
+
+.page { width: min(81rem, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(17.5rem, 29%) minmax(0, 1fr); min-height: 100vh; }
+.profile { padding: 2.4rem clamp(1.4rem, 2.6vw, 2.7rem) 2rem; color: var(--rail-text); }
+.portrait { display: block; width: min(100%, 13rem); height: auto; margin-bottom: 1.35rem; }
+.position { color: var(--rail-ink); font-weight: 550; line-height: 1.42; margin-top: .55rem; }
+.bio { line-height: 1.56; margin-top: .95rem; }
+.contact { display: flex; flex-direction: column; align-items: start; gap: .3rem; margin-top: 1.05rem; }
+.contact a { font-size: .94rem; font-weight: 550; color: var(--rail-link); }
+.affiliations { display: flex; flex-direction: column; align-items: flex-start; gap: 1.55rem; margin-top: 1.4rem; padding-block: .9rem; }
+.affiliations a { display: block; max-width: 100%; }
+.affiliations img { display: block; width: 12.65rem; max-width: 100%; height: auto; }
+.research { background: var(--paper); padding: 2.4rem clamp(1.5rem, 4vw, 4rem) 4rem; box-shadow: 70vw 0 var(--paper); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.45rem; padding: .48rem 0; border-block: 1px solid var(--line); }
+nav a { padding: .27rem 0; font-size: .9rem; font-weight: 550; text-decoration: none; color: var(--muted); }
+main { padding-top: 1.55rem; }
+section { scroll-margin-top: 1rem; }
+section + section { margin-top: 2.3rem; border-top: 1px solid var(--line); padding-top: 1.35rem; }
+article { padding: .95rem 0 1.05rem; }
+article + article { border-top: 1px solid var(--line); }
+.authors, .citation, .note { line-height: 1.50; margin-top: .22rem; color: var(--muted); }
+.authors a { color: inherit; text-decoration-color: currentColor; }
+.authors a:hover { color: var(--link); }
+cite { font-family: var(--serif); font-style: italic; }
+#publications cite, #working-papers cite { font-weight: 700; color: var(--ink); }
+.resources { display: flex; flex-wrap: wrap; gap: .2rem 0; list-style: none; margin: .46rem 0 0; padding: 0; }
+.resources li + li::before { content: "·"; display: inline-block; margin: 0 .58rem; color: var(--muted); }
+.resources a { font-size: .9rem; font-weight: 550; }
+.end { display: block; width: fit-content; margin-top: 1.5rem; font-size: .9rem; }
+@media (min-width: 50rem) and (min-height: 60rem) {
+  .profile { position: sticky; top: 0; align-self: start; }
+}
+@media (max-width: 49.99rem) {
+  .page { display: block; }
+  .profile { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.4rem; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.1rem; align-items: center; }
+  .portrait { width: 100%; margin: 0; grid-column: 1; grid-row: 1; }
+  .name { grid-column: 2; grid-row: 1; }
+  h1 { font-size: clamp(1.85rem, 6.7vw, 2.23rem); }
+  .position { margin-top: .35rem; font-size: .94rem; }
+  .bio, .contact, .affiliations { grid-column: 1 / -1; }
+  .contact { flex-flow: row wrap; gap: .3rem 1.1rem; margin-top: .7rem; }
+  .affiliations { margin-top: 1.05rem; }
+  .research { padding: 1.25rem 1.4rem 3rem; box-shadow: none; }
+  main { padding-top: 1.35rem; }
+  nav { column-gap: 1rem; }
+}
