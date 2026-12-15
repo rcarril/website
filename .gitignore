@@ -1,0 +1,12 @@
+/docs/plans/
+/.compound-engineering/config.local.yaml
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.tex
+*.cls
+.DS_Store

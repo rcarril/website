@@ -1,0 +1,201 @@
+{
+  "people": {
+    "Audrey Guo": {
+      "url": "https://sites.google.com/view/amguo"
+    },
+    "Andrés González-Lira": {
+      "url": "https://sites.google.com/view/andres-gonzalez-lira",
+      "short": "Andres Gonzalez-Lira"
+    },
+    "Claudia Allende": {
+      "url": "https://www.claudiaallendesc.com/"
+    },
+    "José Ignacio Cuesta": {
+      "url": "https://sites.google.com/site/ignaciocuesta/"
+    },
+    "Juan Pablo Atal": {
+      "url": "https://sites.google.com/site/juanpabloatal/"
+    },
+    "Mark Duggan": {
+      "url": "https://mgduggan.people.stanford.edu/"
+    },
+    "Manuel García-Santana": {
+      "url": "https://garciasantana.weebly.com/"
+    },
+    "Sampreet Singh Goraya": {
+      "url": "https://sites.google.com/view/econsampreet"
+    },
+    "Michael Carlos Best": {
+      "url": "https://michaelcbest.github.io/",
+      "short": "Michael Best"
+    },
+    "Silvia Vannutelli": {
+      "url": "https://sites.google.com/view/silviavannutelli/home"
+    }
+  },
+  "papers": [
+    {
+      "id": "set-asides",
+      "title": "The Impact of Preference Programs in Public Procurement: Evidence from Veteran Set-Asides",
+      "authors": [
+        "Rodrigo Carril",
+        "Audrey Guo"
+      ],
+      "state": "published",
+      "journal": "Journal of Public Economics",
+      "volume": "263",
+      "published": "2026-11",
+      "article": "105805",
+      "doi": "10.1016/j.jpubeco.2026.105805",
+      "link": "vaSetasidesJPUBE2026.pdf",
+      "resources": {
+        "Journal": "https://www.sciencedirect.com/science/article/pii/S0047272726002410",
+        "Manuscript": "setasidesJPUBEmanuscript.pdf",
+        "BibTeX": "bibtex_jpube2026.txt"
+      }
+    },
+    {
+      "id": "competition",
+      "title": "Competition under Incomplete Contracts and the Design of Procurement Policies",
+      "authors": [
+        "Rodrigo Carril",
+        "Andrés González-Lira",
+        "Michael S. Walker"
+      ],
+      "state": "published",
+      "journal": "American Economic Review",
+      "volume": "116",
+      "issue": "2",
+      "published": "2026-02",
+      "pages": "535–81",
+      "doi": "10.1257/aer.20221345",
+      "link": "CGW_AER2026.pdf",
+      "resources": {
+        "Journal": "https://www.aeaweb.org/articles?id=10.1257/aer.20221345",
+        "Manuscript": "CGW_AER_preprint.pdf",
+        "BibTeX": "bibtex_aer2026.txt"
+      }
+    },
+    {
+      "id": "drivers",
+      "title": "Drivers of Public Procurement Prices: Evidence from Pharmaceutical Markets",
+      "authors": [
+        "Claudia Allende",
+        "Juan Pablo Atal",
+        "Rodrigo Carril",
+        "José Ignacio Cuesta",
+        "Andrés González-Lira"
+      ],
+      "state": "published",
+      "journal": "International Journal of Industrial Organization",
+      "volume": "96",
+      "published": "2024-09",
+      "article": "103086",
+      "doi": "10.1016/j.ijindorg.2024.103086",
+      "link": "drivers_ijio2024.pdf",
+      "resources": {
+        "Journal": "https://doi.org/10.1016/j.ijindorg.2024.103086",
+        "Manuscript": "aaccg_procurement_prices.pdf",
+        "BibTeX": "bibtex_ijio2024.txt"
+      }
+    },
+    {
+      "id": "consolidation",
+      "title": "The Impact of Industry Consolidation on Government Procurement: Evidence from Department of Defense Contracting",
+      "authors": [
+        "Rodrigo Carril",
+        "Mark Duggan"
+      ],
+      "state": "published",
+      "journal": "Journal of Public Economics",
+      "volume": "184",
+      "published": "2020-04",
+      "article": "104141",
+      "doi": "10.1016/j.jpubeco.2020.104141",
+      "link": "consolidation_jpube2020.pdf",
+      "resources": {
+        "Journal": "https://doi.org/10.1016/j.jpubeco.2020.104141",
+        "Manuscript": "mergersJPUBEaccepted.pdf",
+        "Online appendix": "mergersJPUBEonlineAppendix.pdf",
+        "BibTeX": "bibtex_jpube2020.txt"
+      }
+    },
+    {
+      "id": "rules-discretion",
+      "title": "Rules Versus Discretion in Public Procurement",
+      "authors": [
+        "Rodrigo Carril"
+      ],
+      "state": "conditional",
+      "journal": "Journal of the European Economic Association",
+      "decision": "2026-11",
+      "draft": "2026-11",
+      "note": "Job market paper. Claire and Ralph Landau Prize (SIEPR, 2020) and Young Economists’ Essay Award (EARIE, 2022).",
+      "link": "rvd_jeea_manuscript.pdf",
+      "resources": {
+        "Manuscript": "rvd_jeea_manuscript.pdf",
+        "BSE Working Paper #1232": "https://bse.eu/research/working-papers/rules-versus-discretion-public-procurement"
+      }
+    },
+    {
+      "id": "centralized",
+      "title": "Centralized Procurement: the Role of Scale, Selection, and Variety",
+      "authors": [
+        "Claudia Allende",
+        "Juan Pablo Atal",
+        "Rodrigo Carril",
+        "José Ignacio Cuesta",
+        "Andrés González-Lira"
+      ],
+      "state": "in-progress"
+    },
+    {
+      "id": "price-index",
+      "title": "The Government’s Price Index: Evidence and Implications for Governments’ Productivity",
+      "authors": [
+        "Rodrigo Carril",
+        "Manuel García-Santana",
+        "Sampreet Singh Goraya"
+      ],
+      "state": "in-progress"
+    },
+    {
+      "id": "voxdevlit",
+      "title": "Public Procurement",
+      "authors": [
+        "Michael Carlos Best",
+        "Rodrigo Carril",
+        "Silvia Vannutelli"
+      ],
+      "state": "other",
+      "journal": "VoxDevLit",
+      "volume": "27",
+      "issue": "1",
+      "published": "2026-12",
+      "link": "https://voxdev.org/voxdevlit/public-procurement",
+      "resources": {
+        "PDF": "voxdevlit_publicprocurement.pdf",
+        "VoxDev": "https://voxdev.org/voxdevlit/public-procurement",
+        "BibTeX": "bibtex_voxdevlit2026.txt"
+      }
+    },
+    {
+      "id": "kiel",
+      "title": "The biggest bang for the buck: Leveraging best practices in defence procurement for Europe’s rearmament",
+      "authors": [
+        "Rodrigo Carril"
+      ],
+      "state": "other",
+      "journal": "Kiel Report",
+      "report": "6",
+      "publisher": "Kiel Institute for the World Economy",
+      "issn": "2944-0785",
+      "published": "2026-02",
+      "link": "https://www.kielinstitut.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/e6227c4d-6700-43ee-b94f-a82d9fca53f2-KIEL-Report-6-Rodrigo-Carril-english-version.pdf",
+      "resources": {
+        "Kiel Institute": "https://www.kielinstitut.de/publications/the-biggest-bang-for-the-buck-leveraging-best-practices-in-defence-procurement-for-europes-rearmament-19512/",
+        "Press release": "https://www.kielinstitut.de/media/news/europe-is-spending-more-on-defence-than-ever-before-time-to-spend-smart/"
+      }
+    }
+  ]
+}
