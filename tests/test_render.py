@@ -55,14 +55,19 @@ class RenderTests(unittest.TestCase):
     def test_work_sib_links(self):
         project = {"id": "work-sib", "title": "Sample", "state": "in-progress",
                    "authors": [build.OWNER, "Matti Sarvimäki"],
-                   "link": "https://example.org/trial"}
+                   "resources": {"AEA Registry": "https://example.org/trial"}}
         self.data["papers"] = [project]
         self.data["people"]["Matti Sarvimäki"] = {"url": "https://example.org/matti"}
         html, tex = self.render()
-        for label, url in [("Sample", project["link"]), ("Matti Sarvimäki", "https://example.org/matti")]:
+        self.assertIn("<h3>Sample</h3>", html)
+        self.assertIn(r"\item Sample \\ (with Matti Sarvimäki)", tex)
+        self.assertNotIn(r"\href", tex)
+        self.assertNotIn("AEA Registry", tex)
+        for label, url in [("AEA Registry", "https://example.org/trial"),
+                           ("Matti Sarvimäki", "https://example.org/matti")]:
             self.assertIn(f'<a href="{url}">{label}</a>', html)
-            self.assertIn(rf"\href{{{url}}}{{{label}}}", tex)
-        self.assertIn(r"\\ (with ", tex)
+            self.assertEqual(html.count(url), 1)
+            self.assertNotIn(url, tex)
 
     def test_markers(self):
         for source in ("", build.START, build.END + build.START,
