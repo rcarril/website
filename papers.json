@@ -10,6 +10,9 @@
     "Claudia Allende": {
       "url": "https://www.claudiaallendesc.com/"
     },
+    "Hanna Pesola": {
+      "url": "https://sites.google.com/view/hannapesola"
+    },
     "José Ignacio Cuesta": {
       "url": "https://sites.google.com/site/ignaciocuesta/"
     },
@@ -22,6 +25,9 @@
     "Manuel García-Santana": {
       "url": "https://garciasantana.weebly.com/"
     },
+    "Matti Sarvimäki": {
+      "url": "https://matti-sarvimaki.github.io/"
+    },
     "Sampreet Singh Goraya": {
       "url": "https://sites.google.com/view/econsampreet"
     },
@@ -31,6 +37,9 @@
     },
     "Silvia Vannutelli": {
       "url": "https://sites.google.com/view/silviavannutelli/home"
+    },
+    "Tuomo Virkola": {
+      "url": "https://tvirkola.github.io/"
     }
   },
   "papers": [
@@ -158,6 +167,18 @@
         "Sampreet Singh Goraya"
       ],
       "state": "in-progress"
+    },
+    {
+      "id": "work-sib",
+      "title": "Outsourcing public services for the long-term unemployed",
+      "authors": [
+        "Rodrigo Carril",
+        "Hanna Pesola",
+        "Matti Sarvimäki",
+        "Tuomo Virkola"
+      ],
+      "state": "in-progress",
+      "link": "https://www.socialscienceregistry.org/trials/20513/history/342077"
     },
     {
       "id": "voxdevlit",
