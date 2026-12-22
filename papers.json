@@ -178,7 +178,9 @@
         "Tuomo Virkola"
       ],
       "state": "in-progress",
-      "link": "https://www.socialscienceregistry.org/trials/20513/history/342077"
+      "resources": {
+        "AEA Registry": "https://www.socialscienceregistry.org/trials/20513/history/342077"
+      }
     },
     {
       "id": "voxdevlit",
