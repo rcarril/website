@@ -168,6 +168,12 @@ def link(text, url):
     return f'<a href="{escape(url)}">{text}</a>' if url else text
 
 
+def cv_link(p, text, url):
+    if p["id"] == "work-sib" and url and url.startswith("https://"):
+        return rf"\href{{{tex(url)}}}{{{tex(text)}}}"
+    return tex(text)
+
+
 def byline(p, people, web):
     names = []
     for name in p["authors"]:
@@ -177,7 +183,7 @@ def byline(p, people, web):
         if web:
             names.append(link(escape(info.get("short", name)), info.get("url")))
         else:
-            names.append(tex(name))
+            names.append(cv_link(p, name, info.get("url")))
     return join_names(names)
 
 
@@ -240,10 +246,10 @@ def cv_item(p, people):
     if p["id"] == "kiel":
         lower = {"for", "the", "of", "in"}
         title = " ".join(w if w in lower else w[:1].upper() + w[1:] for w in title.split())
-    line = r"\item " + tex(title)
+    line = r"\item " + cv_link(p, title, p.get("link"))
     authors = byline(p, people, False)
     if authors:
-        line += (r" \\" if p["id"] in {"competition", "centralized", "price-index"} else "")
+        line += (r" \\" if p["state"] == "in-progress" or p["id"] == "competition" else "")
         line += " (with " + authors + ")"
     detail = citation(p, False)
     if detail:

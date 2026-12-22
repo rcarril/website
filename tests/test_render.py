@@ -52,6 +52,18 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("Old", tex)
         self.assertIn('href="new.pdf"', html)
 
+    def test_work_sib_links(self):
+        project = {"id": "work-sib", "title": "Sample", "state": "in-progress",
+                   "authors": [build.OWNER, "Matti Sarvimäki"],
+                   "link": "https://example.org/trial"}
+        self.data["papers"] = [project]
+        self.data["people"]["Matti Sarvimäki"] = {"url": "https://example.org/matti"}
+        html, tex = self.render()
+        for label, url in [("Sample", project["link"]), ("Matti Sarvimäki", "https://example.org/matti")]:
+            self.assertIn(f'<a href="{url}">{label}</a>', html)
+            self.assertIn(rf"\href{{{url}}}{{{label}}}", tex)
+        self.assertIn(r"\\ (with ", tex)
+
     def test_markers(self):
         for source in ("", build.START, build.END + build.START,
                        build.START * 2 + build.END):
