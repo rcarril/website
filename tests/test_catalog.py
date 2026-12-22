@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import unittest
 from pathlib import Path
@@ -12,6 +14,13 @@ class CatalogTests(unittest.TestCase):
 
     def validate(self, **fields):
         build.validate({"people": {}, "papers": [{**self.paper, **fields}]})
+
+    def test_title_case_review(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            build.check_title_case([{**self.paper, "title": "Public services for the Long-term Unemployed"}])
+            build.check_title_case([{**self.paper, "title": "Public Services for the Long-Term Unemployed"}])
+        self.assertEqual(output.getvalue(), "Warning: check title case for test (services, term)\n")
 
     def test_real_catalog(self):
         catalog = json.loads(Path("papers.json").read_text(encoding="utf-8"))

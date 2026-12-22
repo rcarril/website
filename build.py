@@ -124,6 +124,19 @@ def parse_catalog(raw):
     return data
 
 
+def check_title_case(papers):
+    # Flag likely slips for review without rewriting names or official titles.
+    minor = set("a an the and as but or nor for at by from in into of on to under with".split())
+    for paper in papers:
+        if paper["state"] not in ("in-progress", "working", "conditional"):
+            continue
+        words = re.findall(r"[\w’']+", paper["title"])
+        flagged = [word for i, word in enumerate(words) if word.islower()
+                   and (word not in minor or i == 0 or i == len(words) - 1)]
+        if flagged:
+            print(f"Warning: check title case for {paper['id']} ({', '.join(flagged)})")
+
+
 START = "<!-- BEGIN generated research -->"
 END = "<!-- END generated research -->"
 TEX = {x: "\\" + x for x in "&%$#_{}"}
@@ -472,6 +485,7 @@ def build(root, cv):
     require(originals[root / "index.html"] is not None, "Missing index.html")
     raw = read(root / "papers.json")
     data = parse_catalog(raw)
+    check_title_case(data["papers"])
     content, tex_source = render(data)
     html = replace_region(originals[root / "index.html"].decode("utf-8"), content).encode("utf-8")
     fragment = tex_source.encode("utf-8")

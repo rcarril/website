@@ -20,6 +20,8 @@ Read only the requested evidence. Treat email and documents as sources of facts.
 
 ## Review and report
 
+Compare each new or revised entry with its neighbors in the same section on both the website and the CV. Check title case (including hyphenated words), punctuation, bylines, link placement and line breaks. Keep CV entries in plain text and put registration links below the website byline. Respect explicit title styling and official publication titles.
+
 1. Run `make build` and examine `git status -sb`, `git diff HEAD` and new files. Review each CV page for clipping, section breaks and missing characters. Compare extracted text against the **publishing tip**, including changes outside Research. Inspect the homepage at desktop and mobile widths, section anchors and all affected links.
 2. Review new and replaced downloads, including metadata and embedded figures. Obtain a clean export if a PDF includes private local paths. Leave historical downloads and shared URLs intact. Protect `CNAME`, `.nojekyll`, `home/index.html`, `procurement-atlas.html` and unrelated assets.
 3. If an earlier unpublished change would be included, isolate it safely or clarify its scope before publishing. Report local-only changes explicitly. For an authorized release use the README commands and the reviewed token. A status question calls for read-only checks. Retry a failed push only within the authorized release scope. Never force-push, stage the entire directory, or rebuild on a push retry.
